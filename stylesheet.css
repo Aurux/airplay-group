@@ -1,0 +1,8 @@
+/* Cap the expanded AirPlay list; it scrolls beyond this. */
+.airplay-group-list {
+  max-height: 16em;
+}
+
+.airplay-group-subtitle {
+  font-size: smaller;
+}

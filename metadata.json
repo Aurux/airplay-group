@@ -1,0 +1,9 @@
+{
+  "uuid": "airplay-group@aurux.org",
+  "name": "AirPlay Group",
+  "description": "Groups AirPlay (RAOP) outputs under one collapsible row in the Quick Settings Sound Output menu.",
+  "shell-version": [
+    "51"
+  ],
+  "url": ""
+}
