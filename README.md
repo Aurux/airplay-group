@@ -60,3 +60,7 @@ pactl unload-module <id>
 ```
 
 Logs: `journalctl --user -f -o cat /usr/bin/gnome-shell`
+
+## License
+
+MIT. See [LICENSE](LICENSE).
