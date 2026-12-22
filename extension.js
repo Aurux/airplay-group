@@ -67,6 +67,13 @@ const AirPlayHeaderItem = GObject.registerClass({
         this.setExpanded(false);
     }
 
+    // setOrnament() adds 'popup-ornamented-menu-item', which trims the left
+    // padding to 6px. The shell's device rows end up without it (12px), so
+    // keep it off to line the header's icon up with theirs.
+    _updateOrnamentStyle() {
+        this.remove_style_class_name('popup-ornamented-menu-item');
+    }
+
     // Clicks (ClickGesture) and Space/Return (key binding) both end up here.
     // Not emitting 'activate' is what keeps the menu open.
     activate(_event) {
