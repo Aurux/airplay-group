@@ -121,7 +121,8 @@ class AirPlayGrouper {
         this._ownBefore = new Map();
 
         this._header = new AirPlayHeaderItem();
-        this._header.connect('toggle', () => this._setExpanded(!this._expanded));
+        this._headerToggleId = this._header.connect('toggle',
+            () => this._setExpanded(!this._expanded));
 
         this._list = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
@@ -296,8 +297,7 @@ class AirPlayGrouper {
 
     destroy() {
         if (!this._attached) {
-            this._scrollView.destroy();
-            this._header.destroy();
+            this._destroyWidgets();
             return;
         }
         this._attached = false;
@@ -326,13 +326,21 @@ class AirPlayGrouper {
             }
         }
 
-        if (this._list.get_n_children() > 0)
-            console.warn(`${LOG_PREFIX} unexpected leftover rows; detaching them`);
+        // Never destroy a shell row along with our list.
         this._list.remove_all_children();
 
-        this._scrollView.destroy();
-        this._header.destroy();
+        this._destroyWidgets();
         this._pending.clear();
+    }
+
+    _destroyWidgets() {
+        this._header.disconnect(this._headerToggleId);
+        this._list.destroy();
+        this._list = null;
+        this._scrollView.destroy();
+        this._scrollView = null;
+        this._header.destroy();
+        this._header = null;
     }
 }
 
@@ -406,8 +414,8 @@ export default class AirPlayGroupExtension extends Extension {
             console.error(`${LOG_PREFIX} failed to set up, restoring stock menu: ${e}\n${e.stack}`);
             try {
                 grouper?.destroy();
-            } catch (e2) {
-                console.error(`${LOG_PREFIX} cleanup after failed setup also failed: ${e2}`);
+            } catch {
+                // Already reported above; nothing more to undo.
             }
         }
         return true;
